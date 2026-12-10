@@ -18,10 +18,16 @@ const schema = z.object({
   JWT_EXPIRES_IN: z.string().default('7d'),
   CLIENT_URL: z
     .string()
-    .url()
+    .trim()
     .refine((v) => {
-      return ['http:', 'https:'].includes(new URL(v).protocol);
-    }, 'CLIENT_URL must use HTTP or HTTPS.')
+      try {
+        const url = new URL(v);
+
+        return ['http:', 'https:'].includes(url.protocol);
+      } catch {
+        return false;
+      }
+    }, 'CLIENT_URL must be a valid HTTP or HTTPS URL without surrounding quotes.')
     .default('http://localhost:3000'),
   COOKIE_DOMAIN: z.string().optional(),
   CLOUDINARY_CLOUD_NAME: z.string().optional(),
