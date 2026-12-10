@@ -10,6 +10,34 @@ process.env.COOKIE_DOMAIN = '';
 const { createApp } = await import('../src/app.js');
 const { default: Organization } = await import('../src/models/Organization.js');
 
+test('only Vercel trusts one proxy hop when resolving client addresses', () => {
+  const previous = process.env.VERCEL;
+
+  try {
+    process.env.VERCEL = '1';
+    const hosted = createApp();
+    const request = Object.create(hosted.request);
+    request.socket = { remoteAddress: '127.0.0.1' };
+    request.headers = { 'x-forwarded-for': '192.0.2.99, 198.51.100.25' };
+    assert.equal(hosted.get('trust proxy'), 1);
+    assert.equal(request.ip, '198.51.100.25');
+
+    delete process.env.VERCEL;
+    const local = createApp();
+    const direct = Object.create(local.request);
+    direct.socket = request.socket;
+    direct.headers = request.headers;
+    assert.equal(local.get('trust proxy'), false);
+    assert.equal(direct.ip, '127.0.0.1');
+  } finally {
+    if (previous === undefined) {
+      delete process.env.VERCEL;
+    } else {
+      process.env.VERCEL = previous;
+    }
+  }
+});
+
 test('the exported app connects before login queries without running server.js', async () => {
   let connected = false;
   let connectionCalls = 0;

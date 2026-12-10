@@ -42,6 +42,10 @@ const authLimit = rateLimit({
 export function createApp({ connect = connectDatabase } = {}) {
   const app = express();
   app.disable('x-powered-by');
+  // Vercel supplies the client IP through its managed reverse proxy.
+  if (process.env.VERCEL === '1') {
+    app.set('trust proxy', 1);
+  }
   app.set('etag', 'strong');
   app.use(requestContext, securityLogger);
   app.use(
