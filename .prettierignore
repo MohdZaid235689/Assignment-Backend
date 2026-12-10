@@ -1,0 +1,12 @@
+node_modules/
+.next/
+.git/
+.env*
+package-lock.json
+public/vendor/
+public/images/
+docs/security-audit/*.json
+docs/security-audit/*.csv
+docs/security-audit/*.html
+docs/email-previews/
+AGENTS.md

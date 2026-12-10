@@ -1,0 +1,288 @@
+[
+  {
+    "component": "SectionContentEditor",
+    "section": "schedule",
+    "key": "time",
+    "label": "Time",
+    "required": false,
+    "placeholder": "placeholderFor(label); time uses labeled native picker",
+    "frontend": "Bounded text / native email, URL or time control",
+    "backend": "landingSchema per-section content allowlist",
+    "status": "Partially Implemented — all section types rendered in fixtures; all field interactions require manual browser review"
+  },
+  {
+    "component": "SectionContentEditor",
+    "section": "schedule",
+    "key": "title",
+    "label": "Session title",
+    "required": false,
+    "placeholder": "placeholderFor(label); time uses labeled native picker",
+    "frontend": "Bounded text / native email, URL or time control",
+    "backend": "landingSchema per-section content allowlist",
+    "status": "Partially Implemented — all section types rendered in fixtures; all field interactions require manual browser review"
+  },
+  {
+    "component": "SectionContentEditor",
+    "section": "schedule",
+    "key": "description",
+    "label": "Description",
+    "required": false,
+    "placeholder": "placeholderFor(label); time uses labeled native picker",
+    "frontend": "Bounded text / native email, URL or time control",
+    "backend": "landingSchema per-section content allowlist",
+    "status": "Partially Implemented — all section types rendered in fixtures; all field interactions require manual browser review"
+  },
+  {
+    "component": "SectionContentEditor",
+    "section": "speakers",
+    "key": "name",
+    "label": "Name",
+    "required": false,
+    "placeholder": "placeholderFor(label); time uses labeled native picker",
+    "frontend": "Bounded text / native email, URL or time control",
+    "backend": "landingSchema per-section content allowlist",
+    "status": "Partially Implemented — all section types rendered in fixtures; all field interactions require manual browser review"
+  },
+  {
+    "component": "SectionContentEditor",
+    "section": "speakers",
+    "key": "role",
+    "label": "Role / organization",
+    "required": false,
+    "placeholder": "placeholderFor(label); time uses labeled native picker",
+    "frontend": "Bounded text / native email, URL or time control",
+    "backend": "landingSchema per-section content allowlist",
+    "status": "Partially Implemented — all section types rendered in fixtures; all field interactions require manual browser review"
+  },
+  {
+    "component": "SectionContentEditor",
+    "section": "speakers",
+    "key": "bio",
+    "label": "Biography",
+    "required": false,
+    "placeholder": "placeholderFor(label); time uses labeled native picker",
+    "frontend": "Bounded text / native email, URL or time control",
+    "backend": "landingSchema per-section content allowlist",
+    "status": "Partially Implemented — all section types rendered in fixtures; all field interactions require manual browser review"
+  },
+  {
+    "component": "SectionContentEditor",
+    "section": "sponsors",
+    "key": "name",
+    "label": "Sponsor name",
+    "required": false,
+    "placeholder": "placeholderFor(label); time uses labeled native picker",
+    "frontend": "Bounded text / native email, URL or time control",
+    "backend": "landingSchema per-section content allowlist",
+    "status": "Partially Implemented — all section types rendered in fixtures; all field interactions require manual browser review"
+  },
+  {
+    "component": "SectionContentEditor",
+    "section": "sponsors",
+    "key": "url",
+    "label": "Website URL",
+    "required": false,
+    "placeholder": "placeholderFor(label); time uses labeled native picker",
+    "frontend": "Bounded text / native email, URL or time control",
+    "backend": "landingSchema per-section content allowlist",
+    "status": "Partially Implemented — all section types rendered in fixtures; all field interactions require manual browser review"
+  },
+  {
+    "component": "SectionContentEditor",
+    "section": "faqs",
+    "key": "question",
+    "label": "Question",
+    "required": false,
+    "placeholder": "placeholderFor(label); time uses labeled native picker",
+    "frontend": "Bounded text / native email, URL or time control",
+    "backend": "landingSchema per-section content allowlist",
+    "status": "Partially Implemented — all section types rendered in fixtures; all field interactions require manual browser review"
+  },
+  {
+    "component": "SectionContentEditor",
+    "section": "faqs",
+    "key": "answer",
+    "label": "Answer",
+    "required": false,
+    "placeholder": "placeholderFor(label); time uses labeled native picker",
+    "frontend": "Bounded text / native email, URL or time control",
+    "backend": "landingSchema per-section content allowlist",
+    "status": "Partially Implemented — all section types rendered in fixtures; all field interactions require manual browser review"
+  },
+  {
+    "component": "SectionContentEditor",
+    "section": "about",
+    "key": "text",
+    "label": "About the event",
+    "required": false,
+    "placeholder": "placeholderFor(label); time uses labeled native picker",
+    "frontend": "Bounded text / native email, URL or time control",
+    "backend": "landingSchema per-section content allowlist",
+    "status": "Partially Implemented — all section types rendered in fixtures; all field interactions require manual browser review"
+  },
+  {
+    "component": "SectionContentEditor",
+    "section": "venue",
+    "key": "address",
+    "label": "Address",
+    "required": false,
+    "placeholder": "placeholderFor(label); time uses labeled native picker",
+    "frontend": "Bounded text / native email, URL or time control",
+    "backend": "landingSchema per-section content allowlist",
+    "status": "Partially Implemented — all section types rendered in fixtures; all field interactions require manual browser review"
+  },
+  {
+    "component": "SectionContentEditor",
+    "section": "venue",
+    "key": "notes",
+    "label": "Directions / notes",
+    "required": false,
+    "placeholder": "placeholderFor(label); time uses labeled native picker",
+    "frontend": "Bounded text / native email, URL or time control",
+    "backend": "landingSchema per-section content allowlist",
+    "status": "Partially Implemented — all section types rendered in fixtures; all field interactions require manual browser review"
+  },
+  {
+    "component": "SectionContentEditor",
+    "section": "venue",
+    "key": "mapUrl",
+    "label": "Map URL",
+    "required": false,
+    "placeholder": "placeholderFor(label); time uses labeled native picker",
+    "frontend": "Bounded text / native email, URL or time control",
+    "backend": "landingSchema per-section content allowlist",
+    "status": "Partially Implemented — all section types rendered in fixtures; all field interactions require manual browser review"
+  },
+  {
+    "component": "SectionContentEditor",
+    "section": "contact",
+    "key": "email",
+    "label": "Contact email",
+    "required": false,
+    "placeholder": "placeholderFor(label); time uses labeled native picker",
+    "frontend": "Bounded text / native email, URL or time control",
+    "backend": "landingSchema per-section content allowlist",
+    "status": "Partially Implemented — all section types rendered in fixtures; all field interactions require manual browser review"
+  },
+  {
+    "component": "SectionContentEditor",
+    "section": "contact",
+    "key": "phone",
+    "label": "Contact phone",
+    "required": false,
+    "placeholder": "placeholderFor(label); time uses labeled native picker",
+    "frontend": "Bounded text / native email, URL or time control",
+    "backend": "landingSchema per-section content allowlist",
+    "status": "Partially Implemented — all section types rendered in fixtures; all field interactions require manual browser review"
+  },
+  {
+    "component": "SectionContentEditor",
+    "section": "contact",
+    "key": "website",
+    "label": "Website URL",
+    "required": false,
+    "placeholder": "placeholderFor(label); time uses labeled native picker",
+    "frontend": "Bounded text / native email, URL or time control",
+    "backend": "landingSchema per-section content allowlist",
+    "status": "Partially Implemented — all section types rendered in fixtures; all field interactions require manual browser review"
+  },
+  {
+    "component": "FormBuilder preset",
+    "label": "Full name",
+    "type": "text",
+    "required": "Chosen by organization; at least one required email",
+    "placeholder": "fieldPlaceholder(field), unless a labeled native picker/choice",
+    "backend": "formSchema + publicRegisterSchema + validateAnswers",
+    "status": "Partially Implemented"
+  },
+  {
+    "component": "FormBuilder preset",
+    "label": "Email",
+    "type": "email",
+    "required": "Chosen by organization; at least one required email",
+    "placeholder": "fieldPlaceholder(field), unless a labeled native picker/choice",
+    "backend": "formSchema + publicRegisterSchema + validateAnswers",
+    "status": "Partially Implemented"
+  },
+  {
+    "component": "FormBuilder preset",
+    "label": "Phone",
+    "type": "phone",
+    "required": "Chosen by organization; at least one required email",
+    "placeholder": "fieldPlaceholder(field), unless a labeled native picker/choice",
+    "backend": "formSchema + publicRegisterSchema + validateAnswers",
+    "status": "Partially Implemented"
+  },
+  {
+    "component": "FormBuilder preset",
+    "label": "College / University",
+    "type": "text",
+    "required": "Chosen by organization; at least one required email",
+    "placeholder": "fieldPlaceholder(field), unless a labeled native picker/choice",
+    "backend": "formSchema + publicRegisterSchema + validateAnswers",
+    "status": "Partially Implemented"
+  },
+  {
+    "component": "FormBuilder preset",
+    "label": "Course / Branch",
+    "type": "text",
+    "required": "Chosen by organization; at least one required email",
+    "placeholder": "fieldPlaceholder(field), unless a labeled native picker/choice",
+    "backend": "formSchema + publicRegisterSchema + validateAnswers",
+    "status": "Partially Implemented"
+  },
+  {
+    "component": "FormBuilder preset",
+    "label": "Year of study",
+    "type": "dropdown",
+    "required": "Chosen by organization; at least one required email",
+    "placeholder": "fieldPlaceholder(field), unless a labeled native picker/choice",
+    "backend": "formSchema + publicRegisterSchema + validateAnswers",
+    "status": "Partially Implemented"
+  },
+  {
+    "component": "FormBuilder preset",
+    "label": "Company",
+    "type": "text",
+    "required": "Chosen by organization; at least one required email",
+    "placeholder": "fieldPlaceholder(field), unless a labeled native picker/choice",
+    "backend": "formSchema + publicRegisterSchema + validateAnswers",
+    "status": "Partially Implemented"
+  },
+  {
+    "component": "FormBuilder preset",
+    "label": "Designation",
+    "type": "text",
+    "required": "Chosen by organization; at least one required email",
+    "placeholder": "fieldPlaceholder(field), unless a labeled native picker/choice",
+    "backend": "formSchema + publicRegisterSchema + validateAnswers",
+    "status": "Partially Implemented"
+  },
+  {
+    "component": "FormBuilder preset",
+    "label": "Age",
+    "type": "number",
+    "required": "Chosen by organization; at least one required email",
+    "placeholder": "fieldPlaceholder(field), unless a labeled native picker/choice",
+    "backend": "formSchema + publicRegisterSchema + validateAnswers",
+    "status": "Partially Implemented"
+  },
+  {
+    "component": "FormBuilder preset",
+    "label": "Gender",
+    "type": "dropdown",
+    "required": "Chosen by organization; at least one required email",
+    "placeholder": "fieldPlaceholder(field), unless a labeled native picker/choice",
+    "backend": "formSchema + publicRegisterSchema + validateAnswers",
+    "status": "Partially Implemented"
+  },
+  {
+    "component": "FormBuilder preset",
+    "label": "Address",
+    "type": "textarea",
+    "required": "Chosen by organization; at least one required email",
+    "placeholder": "fieldPlaceholder(field), unless a labeled native picker/choice",
+    "backend": "formSchema + publicRegisterSchema + validateAnswers",
+    "status": "Partially Implemented"
+  }
+]

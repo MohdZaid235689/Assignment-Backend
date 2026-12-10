@@ -1,0 +1,390 @@
+{
+  "count": 33,
+  "endpoints": [
+    {
+      "method": "POST",
+      "route": "/api/auth/register",
+      "file": "backend/src/modules/auth/auth.routes.js",
+      "line": 23,
+      "authentication": "Public; logout optionally revokes session",
+      "authorization": "Strict registration fields; server-issued role",
+      "validation": [],
+      "sensitive": true,
+      "reviewStatus": "Partially Implemented — source reviewed; targeted cases tested, full deployed integration requires manual review"
+    },
+    {
+      "method": "POST",
+      "route": "/api/auth/login",
+      "file": "backend/src/modules/auth/auth.routes.js",
+      "line": 48,
+      "authentication": "Public; logout optionally revokes session",
+      "authorization": "Strict registration fields; server-issued role",
+      "validation": [],
+      "sensitive": true,
+      "reviewStatus": "Partially Implemented — source reviewed; targeted cases tested, full deployed integration requires manual review"
+    },
+    {
+      "method": "POST",
+      "route": "/api/auth/logout",
+      "file": "backend/src/modules/auth/auth.routes.js",
+      "line": 65,
+      "authentication": "Public; logout optionally revokes session",
+      "authorization": "Strict registration fields; server-issued role",
+      "validation": [],
+      "sensitive": true,
+      "reviewStatus": "Partially Implemented — source reviewed; targeted cases tested, full deployed integration requires manual review"
+    },
+    {
+      "method": "GET",
+      "route": "/api/auth/me",
+      "file": "backend/src/modules/auth/auth.routes.js",
+      "line": 81,
+      "authentication": "Organization session",
+      "authorization": "Strict registration fields; server-issued role",
+      "validation": [],
+      "sensitive": false,
+      "reviewStatus": "Partially Implemented — source reviewed; targeted cases tested, full deployed integration requires manual review"
+    },
+    {
+      "method": "PATCH",
+      "route": "/api/auth/profile",
+      "file": "backend/src/modules/auth/auth.routes.js",
+      "line": 84,
+      "authentication": "Organization session",
+      "authorization": "Strict registration fields; server-issued role",
+      "validation": [],
+      "sensitive": true,
+      "reviewStatus": "Partially Implemented — source reviewed; targeted cases tested, full deployed integration requires manual review"
+    },
+    {
+      "method": "GET",
+      "route": "/api/events",
+      "file": "backend/src/modules/events/events.routes.js",
+      "line": 49,
+      "authentication": "Organization session",
+      "authorization": "Tenant derived from req.user; owned query includes org",
+      "validation": [
+        "eventQuerySchema"
+      ],
+      "sensitive": false,
+      "reviewStatus": "Partially Implemented — source reviewed; targeted cases tested, full deployed integration requires manual review"
+    },
+    {
+      "method": "POST",
+      "route": "/api/events",
+      "file": "backend/src/modules/events/events.routes.js",
+      "line": 75,
+      "authentication": "Organization session",
+      "authorization": "Tenant derived from req.user; owned query includes org",
+      "validation": [
+        "eventCreateSchema"
+      ],
+      "sensitive": true,
+      "reviewStatus": "Partially Implemented — source reviewed; targeted cases tested, full deployed integration requires manual review"
+    },
+    {
+      "method": "GET",
+      "route": "/api/events/:eventId",
+      "file": "backend/src/modules/events/events.routes.js",
+      "line": 126,
+      "authentication": "Organization session",
+      "authorization": "Tenant derived from req.user; owned query includes org",
+      "validation": [],
+      "sensitive": false,
+      "reviewStatus": "Partially Implemented — source reviewed; targeted cases tested, full deployed integration requires manual review"
+    },
+    {
+      "method": "PATCH",
+      "route": "/api/events/:eventId",
+      "file": "backend/src/modules/events/events.routes.js",
+      "line": 132,
+      "authentication": "Organization session",
+      "authorization": "Tenant derived from req.user; owned query includes org",
+      "validation": [
+        "eventUpdateSchema"
+      ],
+      "sensitive": true,
+      "reviewStatus": "Partially Implemented — source reviewed; targeted cases tested, full deployed integration requires manual review"
+    },
+    {
+      "method": "DELETE",
+      "route": "/api/events/:eventId",
+      "file": "backend/src/modules/events/events.routes.js",
+      "line": 156,
+      "authentication": "Organization session",
+      "authorization": "Tenant derived from req.user; owned query includes org",
+      "validation": [],
+      "sensitive": true,
+      "reviewStatus": "Partially Implemented — source reviewed; targeted cases tested, full deployed integration requires manual review"
+    },
+    {
+      "method": "PUT",
+      "route": "/api/events/:eventId/landing-page",
+      "file": "backend/src/modules/events/events.routes.js",
+      "line": 168,
+      "authentication": "Organization session",
+      "authorization": "Tenant derived from req.user; owned query includes org",
+      "validation": [
+        "landingSchema"
+      ],
+      "sensitive": true,
+      "reviewStatus": "Partially Implemented — source reviewed; targeted cases tested, full deployed integration requires manual review"
+    },
+    {
+      "method": "PATCH",
+      "route": "/api/events/:eventId/landing-page/sections/reorder",
+      "file": "backend/src/modules/events/events.routes.js",
+      "line": 179,
+      "authentication": "Organization session",
+      "authorization": "Tenant derived from req.user; owned query includes org",
+      "validation": [],
+      "sensitive": true,
+      "reviewStatus": "Partially Implemented — source reviewed; targeted cases tested, full deployed integration requires manual review"
+    },
+    {
+      "method": "PUT",
+      "route": "/api/events/:eventId/form",
+      "file": "backend/src/modules/events/events.routes.js",
+      "line": 213,
+      "authentication": "Organization session",
+      "authorization": "Tenant derived from req.user; owned query includes org",
+      "validation": [
+        "formSchema"
+      ],
+      "sensitive": true,
+      "reviewStatus": "Partially Implemented — source reviewed; targeted cases tested, full deployed integration requires manual review"
+    },
+    {
+      "method": "PUT",
+      "route": "/api/events/:eventId/tickets",
+      "file": "backend/src/modules/events/events.routes.js",
+      "line": 223,
+      "authentication": "Organization session",
+      "authorization": "Tenant derived from req.user; owned query includes org",
+      "validation": [
+        "ticketSchema"
+      ],
+      "sensitive": true,
+      "reviewStatus": "Partially Implemented — source reviewed; targeted cases tested, full deployed integration requires manual review"
+    },
+    {
+      "method": "POST",
+      "route": "/api/events/:eventId/status",
+      "file": "backend/src/modules/events/events.routes.js",
+      "line": 289,
+      "authentication": "Organization session",
+      "authorization": "Tenant derived from req.user; owned query includes org",
+      "validation": [
+        "landingSchema",
+        "formSchema"
+      ],
+      "sensitive": true,
+      "reviewStatus": "Partially Implemented — source reviewed; targeted cases tested, full deployed integration requires manual review"
+    },
+    {
+      "method": "POST",
+      "route": "/api/events/:eventId/registration/:action",
+      "file": "backend/src/modules/events/events.routes.js",
+      "line": 351,
+      "authentication": "Organization session",
+      "authorization": "Tenant derived from req.user; owned query includes org",
+      "validation": [],
+      "sensitive": true,
+      "reviewStatus": "Partially Implemented — source reviewed; targeted cases tested, full deployed integration requires manual review"
+    },
+    {
+      "method": "GET",
+      "route": "/api/events/:eventId/stats",
+      "file": "backend/src/modules/events/events.routes.js",
+      "line": 363,
+      "authentication": "Organization session",
+      "authorization": "Tenant derived from req.user; owned query includes org",
+      "validation": [],
+      "sensitive": false,
+      "reviewStatus": "Partially Implemented — source reviewed; targeted cases tested, full deployed integration requires manual review"
+    },
+    {
+      "method": "POST",
+      "route": "/api/events/:eventId/:imageKind(banner|logo)",
+      "file": "backend/src/modules/events/events.routes.js",
+      "line": 394,
+      "authentication": "Organization session",
+      "authorization": "Tenant derived from req.user; owned query includes org",
+      "validation": [],
+      "sensitive": true,
+      "reviewStatus": "Partially Implemented — source reviewed; targeted cases tested, full deployed integration requires manual review"
+    },
+    {
+      "method": "GET",
+      "route": "/api/events/:eventId/participants",
+      "file": "backend/src/modules/participants/participants.routes.js",
+      "line": 24,
+      "authentication": "Organization session",
+      "authorization": "Tenant derived from req.user; owned query includes org",
+      "validation": [
+        "participantQuerySchema"
+      ],
+      "sensitive": true,
+      "reviewStatus": "Partially Implemented — source reviewed; targeted cases tested, full deployed integration requires manual review"
+    },
+    {
+      "method": "GET",
+      "route": "/api/events/:eventId/participants/export",
+      "file": "backend/src/modules/participants/participants.routes.js",
+      "line": 58,
+      "authentication": "Organization session",
+      "authorization": "Tenant derived from req.user; owned query includes org",
+      "validation": [],
+      "sensitive": true,
+      "reviewStatus": "Partially Implemented — source reviewed; targeted cases tested, full deployed integration requires manual review"
+    },
+    {
+      "method": "GET",
+      "route": "/api/events/:eventId/participants/:id",
+      "file": "backend/src/modules/participants/participants.routes.js",
+      "line": 104,
+      "authentication": "Organization session",
+      "authorization": "Tenant derived from req.user; owned query includes org",
+      "validation": [],
+      "sensitive": true,
+      "reviewStatus": "Partially Implemented — source reviewed; targeted cases tested, full deployed integration requires manual review"
+    },
+    {
+      "method": "DELETE",
+      "route": "/api/events/:eventId/participants/:id",
+      "file": "backend/src/modules/participants/participants.routes.js",
+      "line": 119,
+      "authentication": "Organization session",
+      "authorization": "Tenant derived from req.user; owned query includes org",
+      "validation": [],
+      "sensitive": true,
+      "reviewStatus": "Partially Implemented — source reviewed; targeted cases tested, full deployed integration requires manual review"
+    },
+    {
+      "method": "GET",
+      "route": "/api/public/events/:slug",
+      "file": "backend/src/modules/publicEvents/public.routes.js",
+      "line": 80,
+      "authentication": "Public",
+      "authorization": "Active organization/published state, or scoped receipt",
+      "validation": [],
+      "sensitive": false,
+      "reviewStatus": "Partially Implemented — source reviewed; targeted cases tested, full deployed integration requires manual review"
+    },
+    {
+      "method": "POST",
+      "route": "/api/public/events/:slug/register",
+      "file": "backend/src/modules/publicEvents/public.routes.js",
+      "line": 102,
+      "authentication": "Public",
+      "authorization": "Active organization/published state, or scoped receipt",
+      "validation": [
+        "publicRegisterSchema"
+      ],
+      "sensitive": true,
+      "reviewStatus": "Partially Implemented — source reviewed; targeted cases tested, full deployed integration requires manual review"
+    },
+    {
+      "method": "GET",
+      "route": "/api/public/registrations/:registrationId",
+      "file": "backend/src/modules/publicEvents/public.routes.js",
+      "line": 257,
+      "authentication": "Scoped confirmation cookie or owning organization session",
+      "authorization": "Active organization/published state, or scoped receipt",
+      "validation": [
+        "registrationIdSchema"
+      ],
+      "sensitive": true,
+      "reviewStatus": "Partially Implemented — source reviewed; targeted cases tested, full deployed integration requires manual review"
+    },
+    {
+      "method": "POST",
+      "route": "/api/uploads/image",
+      "file": "backend/src/modules/uploads/uploads.routes.js",
+      "line": 9,
+      "authentication": "Organization session",
+      "authorization": "Strict registration fields; server-issued role",
+      "validation": [],
+      "sensitive": true,
+      "reviewStatus": "Partially Implemented — source reviewed; targeted cases tested, full deployed integration requires manual review"
+    },
+    {
+      "method": "GET",
+      "route": "/api/dashboard",
+      "file": "backend/src/modules/dashboard/dashboard.routes.js",
+      "line": 8,
+      "authentication": "Organization session",
+      "authorization": "Tenant derived from req.user; owned query includes org",
+      "validation": [],
+      "sensitive": true,
+      "reviewStatus": "Partially Implemented — source reviewed; targeted cases tested, full deployed integration requires manual review"
+    },
+    {
+      "method": "GET",
+      "route": "/api/admin/stats",
+      "file": "backend/src/modules/admin/admin.routes.js",
+      "line": 12,
+      "authentication": "Organization session + admin role",
+      "authorization": "Backend requireRole(admin)",
+      "validation": [],
+      "sensitive": false,
+      "reviewStatus": "Partially Implemented — source reviewed; targeted cases tested, full deployed integration requires manual review"
+    },
+    {
+      "method": "GET",
+      "route": "/api/admin/organizations",
+      "file": "backend/src/modules/admin/admin.routes.js",
+      "line": 23,
+      "authentication": "Organization session + admin role",
+      "authorization": "Backend requireRole(admin)",
+      "validation": [
+        "paginationSchema"
+      ],
+      "sensitive": true,
+      "reviewStatus": "Partially Implemented — source reviewed; targeted cases tested, full deployed integration requires manual review"
+    },
+    {
+      "method": "PATCH",
+      "route": "/api/admin/organizations/:id/active",
+      "file": "backend/src/modules/admin/admin.routes.js",
+      "line": 43,
+      "authentication": "Organization session + admin role",
+      "authorization": "Backend requireRole(admin)",
+      "validation": [],
+      "sensitive": true,
+      "reviewStatus": "Partially Implemented — source reviewed; targeted cases tested, full deployed integration requires manual review"
+    },
+    {
+      "method": "GET",
+      "route": "/api/admin/events",
+      "file": "backend/src/modules/admin/admin.routes.js",
+      "line": 56,
+      "authentication": "Organization session + admin role",
+      "authorization": "Backend requireRole(admin)",
+      "validation": [],
+      "sensitive": false,
+      "reviewStatus": "Partially Implemented — source reviewed; targeted cases tested, full deployed integration requires manual review"
+    },
+    {
+      "method": "PATCH",
+      "route": "/api/admin/events/:id/takedown",
+      "file": "backend/src/modules/admin/admin.routes.js",
+      "line": 65,
+      "authentication": "Organization session + admin role",
+      "authorization": "Backend requireRole(admin)",
+      "validation": [],
+      "sensitive": true,
+      "reviewStatus": "Partially Implemented — source reviewed; targeted cases tested, full deployed integration requires manual review"
+    },
+    {
+      "method": "GET",
+      "route": "/health",
+      "file": "backend/src/app.js",
+      "authentication": "Public",
+      "authorization": "No sensitive data",
+      "validation": [],
+      "sensitive": false,
+      "reviewStatus": "Verified Secure — non-sensitive payload and security headers tested over loopback HTTP"
+    }
+  ]
+}

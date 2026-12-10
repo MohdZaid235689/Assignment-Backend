@@ -1,0 +1,33 @@
+{
+  "backendEnvironmentVariables": [
+    "ADMIN_EMAIL",
+    "ADMIN_PASSWORD",
+    "CLIENT_URL",
+    "CLOUDINARY_API_KEY",
+    "CLOUDINARY_API_SECRET",
+    "CLOUDINARY_CLOUD_NAME",
+    "COOKIE_DOMAIN",
+    "JWT_EXPIRES_IN",
+    "JWT_SECRET",
+    "MAIL_FROM",
+    "MONGO_URI",
+    "NODE_ENV",
+    "PORT",
+    "SMTP_HOST",
+    "SMTP_PASS",
+    "SMTP_PORT",
+    "SMTP_USER"
+  ],
+  "frontendEnvironmentVariables": [
+    "NEXT_PUBLIC_API_URL",
+    "NEXT_PUBLIC_SITE_URL"
+  ],
+  "checks": {
+    "frontendHasSecretNamedVariables": false,
+    "jwtHasAtLeast32Characters": true,
+    "cloudinaryCredentialsConfigured": true,
+    "smtpConfigured": true,
+    "databaseUsesLoopback": true
+  },
+  "note": "Only variable names and boolean configuration checks are retained. Values and credentials are intentionally excluded; cloud/database grants and deployed TLS need manual review."
+}
