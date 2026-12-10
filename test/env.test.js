@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { test } from 'node:test';
 
-function checkClientUrl(clientUrl) {
+function checkClientUrl(clientUrl, overrides = {}) {
   return spawnSync(
     process.execPath,
     ['--input-type=module', '-e', "import './src/config/env.js';"],
@@ -15,6 +15,8 @@ function checkClientUrl(clientUrl) {
         MONGO_URI: 'mongodb://127.0.0.1:27017/config-tests',
         JWT_SECRET: 'configuration-test-key-only',
         CLIENT_URL: clientUrl,
+        COOKIE_DOMAIN: '',
+        ...overrides,
       },
     },
   );
@@ -34,6 +36,23 @@ test('malformed client URLs produce configuration errors without uncaught except
       result.stderr,
       /TypeError|ERR_INVALID_URL|configuration-test-key-only/,
     );
+  }
+});
+
+test('empty imported cookie domains are accepted and malformed domains are rejected', () => {
+  for (const domain of ['', '""', "''", '   ', 'example.test']) {
+    const result = checkClientUrl('https://eventdesk1.vercel.app', {
+      COOKIE_DOMAIN: domain,
+    });
+    assert.equal(result.status, 0);
+  }
+
+  for (const domain of ['"example.test"', 'https://example.test', 'example.test/path']) {
+    const result = checkClientUrl('https://eventdesk1.vercel.app', {
+      COOKIE_DOMAIN: domain,
+    });
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /COOKIE_DOMAIN/);
   }
 });
 

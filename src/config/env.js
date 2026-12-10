@@ -2,6 +2,21 @@ import 'dotenv/config';
 // Sender authorization is explicit; unverified aliases must not leak a Gmail login through rewriting.
 import { z } from 'zod';
 
+function normalizeCookieDomain(value) {
+  if (typeof value !== 'string') {
+    return value;
+  }
+
+  const domain = value.trim();
+
+  // Dashboard imports may preserve the quotes used for an empty dotenv value.
+  if (domain === '""' || domain === "''") {
+    return '';
+  }
+
+  return domain;
+}
+
 const schema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().default(5000),
@@ -29,7 +44,21 @@ const schema = z.object({
       }
     }, 'CLIENT_URL must be a valid HTTP or HTTPS URL without surrounding quotes.')
     .default('http://localhost:3000'),
-  COOKIE_DOMAIN: z.string().optional(),
+  COOKIE_DOMAIN: z.preprocess(
+    normalizeCookieDomain,
+    z
+      .string()
+      .refine((value) => {
+        if (value === '') {
+          return true;
+        }
+
+        return /^\.?[a-z\d](?:[a-z\d-]*[a-z\d])?(?:\.[a-z\d](?:[a-z\d-]*[a-z\d])?)*$/i.test(
+          value,
+        );
+      }, 'COOKIE_DOMAIN must be empty or a hostname without quotes, protocol or path.')
+      .optional(),
+  ),
   CLOUDINARY_CLOUD_NAME: z.string().optional(),
   CLOUDINARY_API_KEY: z.string().optional(),
   CLOUDINARY_API_SECRET: z.string().optional(),

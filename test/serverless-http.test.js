@@ -6,7 +6,8 @@ process.env.NODE_ENV = 'test';
 process.env.MONGO_URI ||= 'mongodb://127.0.0.1:27017/serverless-tests';
 process.env.JWT_SECRET ||= 'serverless-tests-only-not-a-production-key';
 process.env.CLIENT_URL = 'https://ui.example.test';
-process.env.COOKIE_DOMAIN = '';
+// Reproduce an empty dotenv value pasted with its quotes into a hosting dashboard.
+process.env.COOKIE_DOMAIN = '""';
 const { createApp } = await import('../src/app.js');
 const { default: Organization } = await import('../src/models/Organization.js');
 
