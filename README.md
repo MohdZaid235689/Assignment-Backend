@@ -69,3 +69,26 @@ Configuration dependent: image service uses a local WebP data URL if Cloudinary 
 Set a real `MAIL_FROM` and `MAIL_FROM_VERIFIED=true` only for a sender verified with your SMTP provider. Gmail may replace unverified aliases with the SMTP login address. Emails use the Gatherly display name; a sender address remains visible in email headers. Placeholder/unverified senders do not send, and registration remains successful without claiming email delivery. The confirmation body omits personal email addresses.
 
 Preview/resend a confirmed registration: `node scripts/resend-confirmation.js EVT-REGISTRATION-ID --preview` / `--send`. Sending requires configured, verified SMTP and provider acceptance before updating emailSent. Phone validation uses the Indian mobile format `[6-9][0-9]{9}`.
+
+## Vercel deployment and login readiness
+
+Set the backend project's Root Directory to `backend` when deploying this workspace.
+Configure `MONGO_URI`, `JWT_SECRET`, and `CLIENT_URL` in that Vercel project's Production
+environment, then redeploy. A local `.env` file does not configure hosted functions.
+Use an Atlas URI, a random JWT secret of at least 32 characters, and the frontend's exact
+HTTPS origin for `CLIENT_URL`. Leave `COOKIE_DOMAIN` empty when using the frontend API
+proxy; do not set it to `vercel.app` or the backend hostname.
+
+Vercel can invoke the exported `src/app.js` without running `src/server.js`. Every API
+request therefore awaits a cached database connection before its route runs. Concurrent
+cold requests share the connection attempt; warm requests reuse the pool. Database
+connection failures return a safe `503 DATABASE_UNAVAILABLE`, with sanitized diagnostics
+in server logs. Required environment variables remain fail-fast validated at startup.
+
+- `/health` is process liveness and does not assert database connectivity.
+- `/ready` checks database readiness without returning account or database details.
+
+The ignored `.env.vercel.production` file prepared locally contains the login-critical
+production values. Copy those values into Vercel's environment settings, never into source
+or chat. It does not include optional SMTP/Cloudinary configuration. A new JWT secret
+invalidates previously issued sessions, so users must log in again after it is applied.

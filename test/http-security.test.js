@@ -3,7 +3,8 @@ import { test } from 'node:test';
 
 process.env.MONGO_URI ||= 'mongodb://127.0.0.1:27017/security-tests';
 process.env.JWT_SECRET ||= 'security-tests-only-not-a-production-key';
-const { default: app } = await import('../src/app.js');
+const { createApp } = await import('../src/app.js');
+const app = createApp({ connect: async () => {} });
 const { env } = await import('../src/config/env.js');
 const { signSession } = await import('../src/security/tokens.js');
 const { default: Organization } = await import('../src/models/Organization.js');

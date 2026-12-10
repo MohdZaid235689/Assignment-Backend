@@ -65,8 +65,16 @@ export function errorHandler(error, req, res, _next) {
     message = 'The submitted data is too large.';
   }
   if (status >= 500) {
-    code = 'INTERNAL_ERROR';
-    message = 'An unexpected error occurred. Please try again.';
+    const knownDatabaseOutage =
+      error instanceof ApiError &&
+      status === 503 &&
+      error.code === 'DATABASE_UNAVAILABLE';
+
+    if (!knownDatabaseOutage) {
+      code = 'INTERNAL_ERROR';
+      message = 'An unexpected error occurred. Please try again.';
+    }
+
     details = undefined;
     console.error(
       JSON.stringify({
